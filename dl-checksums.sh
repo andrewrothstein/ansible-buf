@@ -27,10 +27,10 @@ dl_plat() {
     local arch=$3
     local dotexe=${4:-""}
     local platform="${os}-${arch}"
-    printf "    %s:\n" $platform
-    dl_app $lchecksums $platform buf $dotexe
-    dl_app $lchecksums $platform protoc-gen-buf-breaking $dotexe
-    dl_app $lchecksums $platform protoc-gen-buf-lint $dotexe
+    printf "    %s:\n" "$platform"
+    dl_app "$lchecksums" "$platform" buf "$dotexe"
+    dl_app "$lchecksums" "$platform" protoc-gen-buf-breaking "$dotexe"
+    dl_app "$lchecksums" "$platform" protoc-gen-buf-lint "$dotexe"
 }
 
 dl_ver() {
@@ -41,14 +41,17 @@ dl_ver() {
     local lchecksums="${DIR}/buf-${ver}-sha256.txt"
     curl -fsSL --proto '=https' --tlsv1.2 -o "$lchecksums" "$url"
 
-    printf "  # %s\n" $url
-    printf "  '%s':\n" $ver
-    dl_plat $lchecksums Darwin arm64
-    dl_plat $lchecksums Darwin x86_64
-    dl_plat $lchecksums Linux aarch64
-    dl_plat $lchecksums Linux x86_64
-    dl_plat $lchecksums Windows arm64 .exe
-    dl_plat $lchecksums Windows x86_64 .exe
+    printf "  # %s\n" "$url"
+    printf "  '%s':\n" "$ver"
+    dl_plat "$lchecksums" Darwin arm64
+    dl_plat "$lchecksums" Darwin x86_64
+    dl_plat "$lchecksums" Linux aarch64
+    dl_plat "$lchecksums" Linux x86_64
+    dl_plat "$lchecksums" Windows arm64 .exe
+    dl_plat "$lchecksums" Windows x86_64 .exe
 }
 
-dl_ver ${1:-1.75.0}
+for v in "${@:-1.76.0}"
+do
+    dl_ver "$v"
+done
